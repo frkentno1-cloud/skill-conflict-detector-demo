@@ -1,6 +1,6 @@
 ---
 name: translate-en-zh
-description: 将英文文本翻译成中文，保留原文语气、风格和格式，适合邮件和文档场景
+description: Translate English text into Chinese, preserving the original tone, style, and formatting for emails and documents
 ---
 # Translate en → zh
-把英文翻译成中文。
+Translate English into Chinese.

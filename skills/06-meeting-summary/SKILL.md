@@ -1,6 +1,6 @@
 ---
 name: meeting-summary
-description: 总结会议讨论内容，提取关键决议、行动项和对应负责人，输出结构化摘要
+description: Summarize meeting discussions, extracting key decisions, action items, and owners into a structured summary
 ---
 # Meeting Summary
-总结会议，输出决议和行动项。
+Summarize a meeting into decisions and action items.

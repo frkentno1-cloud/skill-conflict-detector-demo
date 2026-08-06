@@ -1,50 +1,50 @@
 # skill-conflict-detector-demo
 
-**一个故意造出冲突的示例技能库**，用来 2 分钟看懂 [skill-conflict-detector](https://github.com/frkentno1-cloud/skill-conflict-detector) 在做什么——不用暴露你自己的技能库。
+**A demo skill library with intentionally colliding descriptions** — see what [skill-conflict-detector](https://github.com/frkentno1-cloud/skill-conflict-detector) does in 2 minutes, without exposing your own skills.
 
-## 这个库长什么样
+## What's in here
 
-9 个技能，其中 3 组是**故意设计的冲突**，2 个是正常技能：
+9 skills: 3 deliberately colliding clusters + 2 clean skills.
 
-| 技能 | 归属 | 为什么 |
+| Skill | Group | Why |
 |---|---|---|
-| `daily-report` / `weekly-report` / `monthly-report` | 🔥 冲突簇 1 | 用户说「帮我写报告」会同时命中三个 |
-| `translate-zh-en` / `translate-en-zh` | 🔥 冲突簇 2 | 用户说「帮我翻译」没指明方向时，两个都匹配 |
-| `meeting-summary` / `meeting-notes` | 🔥 冲突簇 3 | 用户说「帮我整理会议纪要」时，两个都匹配 |
-| `server-health` | ✅ 正常 | 和其他技能无交叉 |
-| `standup-note` | ✅ 正常 | 和其他技能无交叉 |
+| `daily-report` / `weekly-report` / `monthly-report` | 🔥 Cluster 1 | "write me a report" matches all three |
+| `translate-zh-en` / `translate-en-zh` | 🔥 Cluster 2 | "translate this" (no direction given) matches both |
+| `meeting-summary` / `meeting-notes` | 🔥 Cluster 3 | "write up the meeting notes" matches both |
+| `server-health` | ✅ Clean | no overlap with others |
+| `standup-note` | ✅ Clean | no overlap with others |
 
-> 注意最后两个：它们和其他技能**描述相似但不算冲突**（站会 vs 会议、健康检查 vs 报告）——这正是工具的设计哲学：只有真实用户请求会同时命中才算冲突，宁可漏报不可误报。
+> Note the last two: they are **similar but not conflicting** (standup vs meeting, health check vs reports). That is the tool's design philosophy — only real user requests that genuinely match multiple skills count as a conflict. Better to miss one than to cry wolf.
 
-## 2 分钟跑通
+## Run it in 2 minutes
 
 ```bash
-# 1. 安装（只需一次）
+# 1. Install (once)
 pip install skill-conflict-detector
 
-# 2. 硬校验——不需要任何 API key，立刻能跑
+# 2. Hard checks — no API key needed, runs instantly
 skill-conflict-detector validate --path skills/
 
-# 3. 语义冲突检测——需要 LLM key（任意 OpenAI 兼容或 Anthropic）
+# 3. Semantic conflict detection — needs an LLM key (OpenAI-compatible or Anthropic)
 export LLM_API_KEY=sk-...
 skill-conflict-detector check --path skills/
 ```
 
-**预期结果**：
-- `validate`：全部通过（技能名唯一、描述质量达标）——硬校验看不出问题
-- `check`：预期发现 **2-3 个冲突簇**（报告家族 / 翻译家族 / 会议家族），并输出 JSON + HTML 报告。每个冲突附带 `fix_type` 分类（`description` 可自动改写 / `scope` 需人工合并）
+**Expected results**:
+- `validate`: passes cleanly (unique names, description quality OK) — hard checks can't see the problem
+- `check`: expected to find **2–3 conflict clusters** (report family / translation family / meeting family), writing JSON + HTML reports. Each conflict carries a `fix_type`: `description` (auto-rewrite) / `scope` (needs manual merge, never auto-applied)
 
-详细闭环（含自动修复与回滚）跑 `audit`：
+Full closed loop (with fix approval and rollback) via `audit`:
 
 ```bash
 skill-conflict-detector audit --path skills/
 ```
 
-## 边界说明
+## Scope
 
-- 本库只演示**触发描述冲突**（trigger ambiguity）；工具不检测指令内容矛盾、不处理安全问题
-- 检测结果基于你配置的 LLM，不同模型输出可能略有差异——以 `check` 实际输出为准
+- This library only demonstrates **trigger-description conflicts**. The tool does not check contradictory instruction content or security issues.
+- Detection results depend on the LLM you configure; exact output may vary slightly by model — trust the actual `check` output.
 
-## 许可
+## License
 
-Apache-2.0，与主项目一致。
+Apache-2.0, same as the main project.

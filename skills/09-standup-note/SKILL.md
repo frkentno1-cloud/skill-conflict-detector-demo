@@ -1,6 +1,6 @@
 ---
 name: standup-note
-description: 记录每日站会发言要点，自动整理成待办清单、阻塞项和负责人列表
+description: Record daily standup speaking points, organizing them into a todo list with blockers and owners
 ---
 # Standup Note
-记录每日站会发言要点。
+Record daily standup speaking points.

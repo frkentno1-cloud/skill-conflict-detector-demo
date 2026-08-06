@@ -1,6 +1,6 @@
 ---
 name: monthly-report
-description: 生成工作月报，汇总本月完成的工作内容、关键进展、遇到的问题和下月计划
+description: Generate a monthly work report summarizing tasks completed this month, key progress, issues, and plans for next month
 ---
 # Monthly Report
-汇总用户本月的工作内容，输出月报。
+Summarize the user's work for the month into a monthly report.

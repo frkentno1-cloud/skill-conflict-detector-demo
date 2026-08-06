@@ -1,6 +1,6 @@
 ---
 name: weekly-report
-description: 生成工作周报，汇总本周完成的工作内容、关键进展、遇到的问题和下周计划
+description: Generate a weekly work report summarizing tasks completed this week, key progress, issues, and plans for next week
 ---
 # Weekly Report
-汇总用户本周的工作内容，输出周报。
+Summarize the user's work for the week into a weekly report.
